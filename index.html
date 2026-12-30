@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NANI SCRIPTS 1M</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">NANI <span>SCRIPTS 1M</span></a>
+    <nav><a href="#library">Script library</a><button id="loginOpen" class="outline">Owner login</button></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">ROBLOX STUDIO SCRIPT LIBRARY</p>
+      <h1>Build something <span>awesome.</span></h1>
+      <p>Browse useful Roblox Studio scripts, learn from them, and copy the code.</p>
+      <a class="primary link-button" href="#library">Explore scripts</a>
+    </section>
+
+    <section id="library" class="library">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Script library</h2></div>
+        <input id="search" type="search" placeholder="Search scripts..." aria-label="Search scripts">
+      </div>
+      <div id="scriptGrid" class="script-grid"><p class="muted">Loading scripts…</p></div>
+    </section>
+
+    <section id="ownerPanel" class="owner-panel hidden">
+      <div class="section-heading"><div><p class="eyebrow">PRIVATE AREA</p><h2>Owner dashboard</h2></div><button id="logout" class="outline">Log out</button></div>
+      <form id="scriptForm" class="form-card">
+        <h3 id="formHeading">Upload a script</h3>
+        <input type="hidden" id="scriptId">
+        <label>Script title<input id="title" required maxlength="90" placeholder="e.g. Simple leaderboard"></label>
+        <label>Category
+          <select id="category"><option>Game Systems</option><option>UI Scripts</option><option>Admin Systems</option><option>Learning Examples</option><option>Other</option></select>
+        </label>
+        <label>Description<textarea id="description" rows="2" maxlength="500" placeholder="What does this script do?"></textarea></label>
+        <label>Script code<textarea id="code" rows="12" required spellcheck="false" placeholder="Paste your Roblox Studio Luau code here"></textarea></label>
+        <label class="check"><input id="published" type="checkbox" checked> Publish on the public website</label>
+        <div class="actions"><button class="primary" type="submit">Save script</button><button id="cancelEdit" class="outline hidden" type="button">Cancel edit</button></div>
+        <p id="formMessage" class="muted" role="status"></p>
+      </form>
+      <h3>Your scripts</h3>
+      <div id="manageList" class="manage-list"></div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> NANI SCRIPTS 1M · Roblox Studio learning resources</footer>
+
+  <dialog id="loginDialog">
+    <form id="loginForm" class="login-card">
+      <button type="button" id="loginClose" class="dialog-close" aria-label="Close">×</button>
+      <p class="eyebrow">OWNER ACCESS</p><h2>Welcome back</h2>
+      <p class="muted">Sign in with the owner email configured in Supabase.</p>
+      <label>Email<input id="email" type="email" autocomplete="username" required></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary full" type="submit">Sign in</button>
+      <p id="loginMessage" class="muted" role="status"></p>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
